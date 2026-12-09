@@ -1,0 +1,15 @@
+[Q1]
+SCAN tracking_events
+
+[Q2]
+SCAN parcels
+
+[Q3]
+SCAN tracking_events
+USE TEMP B-TREE FOR ORDER BY
+
+[Q4]
+SCAN w
+SCAN e
+USE TEMP B-TREE FOR count(DISTINCT)
+USE TEMP B-TREE FOR ORDER BY

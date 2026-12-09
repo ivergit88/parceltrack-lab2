@@ -1,0 +1,56 @@
+[Q1]
+Sort  (cost=19860.55..19860.61 rows=24 width=24) (actual time=34.500..34.503 rows=32 loops=1)
+  Sort Key: id
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=7360
+  ->  Seq Scan on tracking_events  (cost=0.00..19860.00 rows=24 width=24) (actual time=0.012..34.487 rows=32 loops=1)
+        Filter: (parcel_id = '1'::smallint)
+        Rows Removed by Filter: 999968
+        Buffers: shared hit=7360
+Planning Time: 0.071 ms
+Execution Time: 34.528 ms
+
+[Q2]
+Seq Scan on parcels  (cost=0.00..3828.00 rows=164667 width=21) (actual time=0.015..14.076 rows=164000 loops=1)
+  Filter: (status = 'delivered'::text)
+  Rows Removed by Filter: 36000
+  Buffers: shared hit=1328
+Planning Time: 0.100 ms
+Execution Time: 18.856 ms
+
+[Q3]
+Limit  (cost=19860.52..19860.54 rows=10 width=24) (actual time=30.135..30.138 rows=10 loops=1)
+  Buffers: shared hit=7360
+  ->  Sort  (cost=19860.52..19860.58 rows=24 width=24) (actual time=30.133..30.135 rows=10 loops=1)
+        Sort Key: event_time DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=7360
+        ->  Seq Scan on tracking_events  (cost=0.00..19860.00 rows=24 width=24) (actual time=0.008..30.118 rows=32 loops=1)
+              Filter: (parcel_id = '1'::smallint)
+              Rows Removed by Filter: 999968
+              Buffers: shared hit=7360
+Planning Time: 0.075 ms
+Execution Time: 30.158 ms
+
+[Q4]
+GroupAggregate  (cost=140710.54..150710.74 rows=20 width=33) (actual time=937.294..1048.313 rows=20 loops=1)
+  Group Key: w.id
+  Buffers: shared hit=7361, temp read=8324 written=8341
+  ->  Sort  (cost=140710.54..143210.54 rows=1000000 width=21) (actual time=908.382..985.791 rows=1000000 loops=1)
+        Sort Key: w.id, e.parcel_id
+        Sort Method: external merge  Disk: 33320kB
+        Buffers: shared hit=7361, temp read=8324 written=8341
+        ->  Hash Join  (cost=1.45..20542.70 rows=1000000 width=21) (actual time=0.024..151.887 rows=1000000 loops=1)
+              Hash Cond: (e.warehouse_id = w.id)
+              Buffers: shared hit=7361
+              ->  Seq Scan on tracking_events e  (cost=0.00..17360.00 rows=1000000 width=8) (actual time=0.008..44.523 rows=1000000 loops=1)
+                    Buffers: shared hit=7360
+              ->  Hash  (cost=1.20..1.20 rows=20 width=17) (actual time=0.010..0.012 rows=20 loops=1)
+                    Buckets: 1024  Batches: 1  Memory Usage: 9kB
+                    Buffers: shared hit=1
+                    ->  Seq Scan on warehouses w  (cost=0.00..1.20 rows=20 width=17) (actual time=0.004..0.006 rows=20 loops=1)
+                          Buffers: shared hit=1
+Planning:
+  Buffers: shared hit=6
+Planning Time: 0.291 ms
+Execution Time: 1051.601 ms

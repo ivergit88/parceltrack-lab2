@@ -1,0 +1,104 @@
+{
+  "environment": {
+    "os": "Ubuntu 24.04.4 LTS / 6.6.87.2-microsoft-standard-WSL2",
+    "host": "Windows 11 Home (10.0.26300), 32 GiB RAM, WSL2",
+    "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+    "disk": "SSD NVMe 1 TB, ext4 WSL2",
+    "python": "3.12.3",
+    "ram_gib": 15.44
+  },
+  "engines": {
+    "PostgreSQL": {
+      "version": "16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+      "driver": "psycopg 3.3.10",
+      "prepared_statements": "off",
+      "connection": "Unix socket",
+      "table_autovacuum": "off",
+      "after_load": "VACUUM (ANALYZE)",
+      "shared_buffers": "128MB",
+      "work_mem": "4MB",
+      "maintenance_work_mem": "64MB",
+      "effective_cache_size": "4GB",
+      "max_parallel_workers_per_gather": "0",
+      "jit": "off",
+      "timezone": "UTC",
+      "synchronous_commit": "on",
+      "fsync": "on",
+      "random_page_cost": "4"
+    },
+    "SQLite": {
+      "version": "3.45.1",
+      "cached_statements": 0,
+      "foreign_keys": 1,
+      "automatic_index": 0,
+      "journal_mode": "delete",
+      "synchronous": 2,
+      "cache_size": -2000,
+      "page_size": 4096,
+      "temp_store": 0,
+      "mmap_size": 0
+    }
+  },
+  "datasets": [
+    {
+      "seed": 42,
+      "counts": {
+        "customers": 500,
+        "warehouses": 20,
+        "parcels": 2000,
+        "tracking_events": 10000
+      },
+      "parcel_id": 1,
+      "cases_for_parcel": 32,
+      "delivered": 1640,
+      "delivered_share": 0.82,
+      "csv_sha256": {
+        "customers": "d3c5a2ef7921c61133c2e6f3edf2f5633ab2894365a78ad4ebe79da8dbb84e44",
+        "warehouses": "a34a01615365dd5c33625c222230dc0f4694707f73504523579bb3662c3c9205",
+        "parcels": "b0a91b7889cc79659b54fc6067b440b6b2c2295d2732e203c583ac5c0e60124d",
+        "tracking_events": "9e7d2f5dff2b08143841cfaf14f84b7026c21f7bd4fda1ead8e2b4211def8ef7"
+      }
+    },
+    {
+      "seed": 42,
+      "counts": {
+        "customers": 5000,
+        "warehouses": 20,
+        "parcels": 20000,
+        "tracking_events": 100000
+      },
+      "parcel_id": 1,
+      "cases_for_parcel": 32,
+      "delivered": 16400,
+      "delivered_share": 0.82,
+      "csv_sha256": {
+        "customers": "5b680499cc148220b4fff0d6fe34684d87e41b3e63e8c268960e6ae87814c16e",
+        "warehouses": "a34a01615365dd5c33625c222230dc0f4694707f73504523579bb3662c3c9205",
+        "parcels": "c57a7af767234d3489c69f483a0ec4f71a45163b91734bb825525c4c8cb9fca3",
+        "tracking_events": "8ce2fdcec76830ecea87908e0c5be6fa9c1c47399cd1a3366d0109c63fa7e8f6"
+      }
+    },
+    {
+      "seed": 42,
+      "counts": {
+        "customers": 50000,
+        "warehouses": 20,
+        "parcels": 200000,
+        "tracking_events": 1000000
+      },
+      "parcel_id": 1,
+      "cases_for_parcel": 32,
+      "delivered": 164000,
+      "delivered_share": 0.82,
+      "csv_sha256": {
+        "customers": "15847435c7ce75a08ce852ce0c4dc77ed77fad1d05747c0646a45842d593ad36",
+        "warehouses": "a34a01615365dd5c33625c222230dc0f4694707f73504523579bb3662c3c9205",
+        "parcels": "64f6bf1ef8cce7f6e65f98fdcedc8bf625beba6142d57c8d2443e469b9bd9278",
+        "tracking_events": "2d32f08a170a4e8894384d487252dae833d0cb4e681056a1f9fa238bd4734a83"
+      }
+    }
+  ],
+  "warmups": 2,
+  "runs": 7,
+  "seed": 42
+}

@@ -1,0 +1,56 @@
+[Q1]
+Sort  (cost=41.36..41.39 rows=10 width=24) (actual time=0.065..0.067 rows=32 loops=1)
+  Sort Key: id
+  Sort Method: quicksort  Memory: 26kB
+  Buffers: shared hit=4
+  ->  Bitmap Heap Scan on tracking_events  (cost=4.50..41.20 rows=10 width=24) (actual time=0.011..0.013 rows=32 loops=1)
+        Recheck Cond: (parcel_id = '1'::smallint)
+        Heap Blocks: exact=1
+        Buffers: shared hit=4
+        ->  Bitmap Index Scan on events_parcel_recent_idx  (cost=0.00..4.49 rows=10 width=0) (actual time=0.007..0.007 rows=32 loops=1)
+              Index Cond: (parcel_id = '1'::smallint)
+              Buffers: shared hit=3
+Planning Time: 0.051 ms
+Execution Time: 0.085 ms
+
+[Q2]
+Seq Scan on parcels  (cost=0.00..378.00 rows=16400 width=22) (actual time=0.005..1.093 rows=16400 loops=1)
+  Filter: (status = 'delivered'::text)
+  Rows Removed by Filter: 3600
+  Buffers: shared hit=128
+Planning Time: 0.025 ms
+Execution Time: 1.531 ms
+
+[Q3]
+Limit  (cost=41.36..41.39 rows=10 width=24) (actual time=0.022..0.023 rows=10 loops=1)
+  Buffers: shared hit=4
+  ->  Sort  (cost=41.36..41.39 rows=10 width=24) (actual time=0.021..0.022 rows=10 loops=1)
+        Sort Key: event_time DESC, id DESC
+        Sort Method: top-N heapsort  Memory: 26kB
+        Buffers: shared hit=4
+        ->  Bitmap Heap Scan on tracking_events  (cost=4.50..41.20 rows=10 width=24) (actual time=0.010..0.012 rows=32 loops=1)
+              Recheck Cond: (parcel_id = '1'::smallint)
+              Heap Blocks: exact=1
+              Buffers: shared hit=4
+              ->  Bitmap Index Scan on events_parcel_recent_idx  (cost=0.00..4.49 rows=10 width=0) (actual time=0.007..0.007 rows=32 loops=1)
+                    Index Cond: (parcel_id = '1'::smallint)
+                    Buffers: shared hit=3
+Planning Time: 0.036 ms
+Execution Time: 0.031 ms
+
+[Q4]
+GroupAggregate  (cost=0.43..4375.62 rows=20 width=33) (actual time=4.841..20.972 rows=20 loops=1)
+  Group Key: w.id
+  Buffers: shared hit=186
+  ->  Merge Join  (cost=0.43..3625.42 rows=100000 width=21) (actual time=0.014..13.463 rows=100000 loops=1)
+        Merge Cond: (e.warehouse_id = w.id)
+        Buffers: shared hit=186
+        ->  Index Only Scan using events_warehouse_parcel_idx on tracking_events e  (cost=0.29..2362.94 rows=100000 width=8) (actual time=0.009..5.531 rows=100000 loops=1)
+              Heap Fetches: 0
+              Buffers: shared hit=184
+        ->  Index Scan using warehouses_pkey on warehouses w  (cost=0.14..12.44 rows=20 width=17) (actual time=0.002..0.014 rows=20 loops=1)
+              Buffers: shared hit=2
+Planning:
+  Buffers: shared hit=6
+Planning Time: 0.139 ms
+Execution Time: 20.998 ms

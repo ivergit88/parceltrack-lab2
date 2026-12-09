@@ -1,0 +1,15 @@
+[Q1]
+SEARCH tracking_events USING INDEX events_parcel_recent_idx (parcel_id=?)
+USE TEMP B-TREE FOR ORDER BY
+
+[Q2]
+SCAN parcels
+
+[Q3]
+SEARCH tracking_events USING INDEX events_parcel_recent_idx (parcel_id=?)
+
+[Q4]
+SCAN w
+SEARCH e USING COVERING INDEX events_warehouse_parcel_idx (warehouse_id=?)
+USE TEMP B-TREE FOR count(DISTINCT)
+USE TEMP B-TREE FOR ORDER BY
